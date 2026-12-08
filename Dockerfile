@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.28.0@sha256:bb22d9815c728170f72750f4e5b0d672e06176142e1d602c7e66c050100b7e5b
 ARG BASE=build-base
 
-FROM ghcr.io/ksmanis/stage3:20261109@sha256:85da330dd42c308cfc2b63e64d644d6cd33ed6345e3b94743e69658d34223bf6 AS build-base
+FROM ghcr.io/ksmanis/stage3:20261207@sha256:bce11acd86c67fe75e1ccce940e4abc39ee31f962e0523a8d3a86948956c830d AS build-base
 ARG CLANG=
 ARG CROSSDEV_TARGETS=
 ARG TARGETPLATFORM
