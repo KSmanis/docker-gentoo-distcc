@@ -23,16 +23,27 @@ jobs:
         arch:
           - id: "386"
             crossdev_targets: []
+            # TODO: Switch back to ubuntu-latest once it ships Docker 29.4.3+.
+            # https://github.com/actions/runner-images/pull/15205
+            runner: ubuntu-24.04
           - id: "amd64"
             crossdev_targets: ["aarch64-unknown-linux-gnu"]
+            runner: ubuntu-latest
           - id: "arm/v6"
             crossdev_targets: []
+            qemu: arm
+            runner: ubuntu-24.04-arm
           - id: "arm/v7"
             crossdev_targets: []
+            qemu: arm
+            runner: ubuntu-24.04-arm
           - id: "arm64"
             crossdev_targets: ["x86_64-pc-linux-gnu"]
+            runner: ubuntu-24.04-arm
           - id: "ppc64le"
             crossdev_targets: []
+            qemu: ppc64le
+            runner: ubuntu-latest
         manifest:
           - base: build-base
             clang: ""
@@ -63,7 +74,7 @@ jobs:
     env:
       CROSSDEV_TARGETS: ${{ join(matrix.arch.crossdev_targets, ' ') }}
     name: ${{ matrix.arch.id }}:${{ matrix.manifest.id }} image
-    runs-on: ${{ startsWith(matrix.arch.id, 'arm') && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
+    runs-on: ${{ matrix.arch.runner }}
     outputs:
       manifests: ${{ steps.output.outputs.manifests }}
     steps:
@@ -80,9 +91,9 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Set up QEMU
         uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4
-        if: matrix.arch.id == 'ppc64le'
+        if: matrix.arch.qemu
         with:
-          platforms: ${{ matrix.arch.id }}
+          platforms: ${{ matrix.arch.qemu }}
       - name: Set up buildx
         id: setup-buildx
         uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4
