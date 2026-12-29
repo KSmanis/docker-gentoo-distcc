@@ -77,7 +77,8 @@ docker exec gentoo-distcc-ccache ccache -sv
 ### Clang
 
 For projects that require the Clang compiler, dedicated image variants are
-available. These variants include both the GCC and Clang compilers.
+available for the `amd64`, `arm64` and `x86` Gentoo architectures. These
+variants include both the GCC and Clang compilers.
 
 To use the Clang variant:
 

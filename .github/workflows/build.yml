@@ -64,11 +64,11 @@ jobs:
         exclude:
           # CI times out due to QEMU emulation on these architectures
           - arch:
-              id: "386"
+              qemu: arm
             manifest:
               clang: "1"
           - arch:
-              id: "ppc64le"
+              qemu: ppc64le
             manifest:
               clang: "1"
     env:
