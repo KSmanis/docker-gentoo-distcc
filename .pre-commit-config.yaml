@@ -21,47 +21,47 @@ repos:
       - id: trailing-whitespace
         priority: *write-serial
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 45.60.0
+    rev: 280366be99ebe9ade5f0c68f6f2a4baa07639af5 # frozen: 45.60.0
     hooks:
       - id: renovate-config-validator
         args: ["--strict"]
         priority: *read-only
   # Docker
   - repo: https://github.com/hadolint/hadolint
-    rev: v2.19.0
+    rev: 6e05d22701e9743bc9985653616019c703ab2524 # frozen: v2.19.0
     hooks:
       - id: hadolint-docker
         priority: *read-only
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.40.0
+    rev: 5cd68003238a7d47422b94d96a5fa492667cc92c # frozen: 0.40.0
     hooks:
       - id: check-compose-spec
         priority: *read-only
   # Git
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.30.1
+    rev: 83d9cd684c87d95d656c1458ef04895a7f1cbd8e # frozen: v8.30.1
     hooks:
       - id: gitleaks
         priority: *read-only
   - repo: https://github.com/jorisroovers/gitlint
-    rev: v0.19.1
+    rev: acc9d9de6369b76d22cb4167029d2035e8730b98 # frozen: v0.19.1
     hooks:
       - id: gitlint
         priority: *read-only
       - id: gitlint-ci
   # GitHub Actions
   - repo: https://github.com/python-jsonschema/check-jsonschema
-    rev: 0.40.0
+    rev: 5cd68003238a7d47422b94d96a5fa492667cc92c # frozen: 0.40.0
     hooks:
       - id: check-github-workflows
         priority: *read-only
   - repo: https://github.com/rhysd/actionlint
-    rev: v1.7.12
+    rev: 914e7df21a07ef503a81201c76d2b11c789d3fca # frozen: v1.7.12
     hooks:
       - id: actionlint
         priority: *read-only
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
-    rev: v1.32.0
+    rev: a8821fe59d8acea05adef9c37bbe982230518200 # frozen: v1.34.0
     hooks:
       - id: zizmor
         priority: *read-only
@@ -75,14 +75,14 @@ repos:
         priority: *read-only
   # Markdown
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: v0.4.5
+    rev: 41248d959194449c675ba0507e4c1d22fb8f7084 # frozen: v0.4.5
     hooks:
       - id: rumdl
         args: ["--fix"]
         priority: *write-parallel
   # TOML
   - repo: https://github.com/pappasam/toml-sort
-    rev: v0.26.0
+    rev: bb0722c5b9b3f8ca3a7398bb3dcb9b7c26163c16 # frozen: v0.26.0
     hooks:
       - id: toml-sort-fix
         args: ["--all", "--in-place", "--trailing-comma-inline-array"]
@@ -93,18 +93,18 @@ repos:
         priority: *read-only
   # Shell
   - repo: https://github.com/shellcheck-py/shellcheck-py
-    rev: v0.12.0.1
+    rev: 8dc88d495a00d8777322d609d3bbeb32fe16bfda # frozen: v0.12.0.1
     hooks:
       - id: shellcheck
         priority: *read-only
   # YAML
   - repo: https://github.com/google/yamlfmt
-    rev: v0.21.0
+    rev: 21ca5323a9c87ee37a434e0ca908efc0a89daa07 # frozen: v0.21.0
     hooks:
       - id: yamlfmt
         priority: *write-parallel
   - repo: https://github.com/adrienverge/yamllint
-    rev: v1.38.0
+    rev: cba56bcde1fdd01c1deb3f945e69764c291a6530 # frozen: v1.38.0
     hooks:
       - id: yamllint
         priority: *read-only
