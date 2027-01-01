@@ -75,7 +75,7 @@ repos:
         priority: *read-only
   # Markdown
   - repo: https://github.com/rvben/rumdl-pre-commit
-    rev: 41248d959194449c675ba0507e4c1d22fb8f7084 # frozen: v0.4.5
+    rev: 4ab15cdfac96532abda83792e6ec5226a485ed9f # frozen: v0.5.0
     hooks:
       - id: rumdl
         args: ["--fix"]
